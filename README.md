@@ -33,7 +33,8 @@ frontend/   Interface web em React
 - **Web App**: Utiliza o serviço [**Vercel**](https://vercel.com/)
 
 ## Como acessar
-[Clique aqui para acessar o sistema](https://dr-store-sys.vercel.app/)
+- **Documentação Interativa da API**: [**Swagger UI**](https://drstoresys.onrender.com/swagger-ui.html)
+- **Aplicação Web**: [Clique aqui para acessar o sistema online](https://dr-store-sys.vercel.app/)
 
 <!--
 ## Como executar

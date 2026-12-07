@@ -247,6 +247,7 @@ export default function ConsultaProdutos() {
         )}
       </div>
 
+
       {/* ========================================================= */}
       {/* 1. MODAL DE VISUALIZAÇÃO DE DETALHES (READ)               */}
       {/* ========================================================= */}
@@ -265,10 +266,10 @@ export default function ConsultaProdutos() {
               <div style={{ padding: '15px', backgroundColor: '#f8f9fa', borderRadius: '5px', border: '1px solid #dee2e6' }}>
                 <h4 style={{ margin: '0 0 15px 0', color: '#495057' }}>Dados Farmacêuticos</h4>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', fontSize: '0.95em' }}>
-                  <div><strong>Laboratório ID:</strong> {produtoSelecionado.idLaboratorio}</div>
-                  <div><strong>Fórmula ID:</strong> {produtoSelecionado.idFormula}</div>
+                  <div><strong>Laboratório:</strong> {produtoSelecionado.nomeLaboratorio}</div>
+                  <div><strong>Fórmula:</strong> {produtoSelecionado.formula}</div>
                   <div><strong>Controle:</strong> {produtoSelecionado.tipoControle?.replace('_', ' ').toUpperCase()}</div>
-                  <div><strong>Apresentação:</strong> {produtoSelecionado.siglaApresentacao}</div>
+                  <div><strong>Apresentação:</strong> {produtoSelecionado.apresentacao}</div>
                 </div>
                 <h5 style={{ marginTop: '15px', marginBottom: '10px', color: '#6c757d' }}>Dosagem e Embalagem</h5>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '10px', fontSize: '0.9em', backgroundColor: '#fff', padding: '10px', borderRadius: '4px', border: '1px solid #e9ecef' }}>
