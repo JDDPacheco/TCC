@@ -26,8 +26,14 @@ A **tela inicial** (acessada pelo nome "💊 Dr.StoreSys" na barra superior) mos
 backend/    API REST em Spring Boot
 frontend/   Interface web em React
 ```
+
+## Infraestrutura do Sistema
+**Banco de Dados**: Utiliza o serviço **[TiDB]**(https://www.pingcap.com/tidb/cloud/)
+**API REST**: Utiliza o serviço **[Render]**(https://render.com/)
+**Web App**: Utiliza o serviço **[Vercel]**(https://vercel.com/)
+
 ## Como acessar
-[Clique aqui para acessar o sistema](https://dr-store-sys.vercel.app)
+[Clique aqui para acessar o sistema](https://dr-store-sys.vercel.app/)
 
 <!--
 ## Como executar
