@@ -1,15 +1,25 @@
 // Bibliotecas do REACT
 import { BrowserRouter, Routes, Route, Link, Outlet } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify'; 
+import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 // Páginas do Sistema
+import Inicio from './pages/Inicio';
 import Laboratorios from './pages/Laboratorios';
 import PrincipiosAtivos from './pages/PrincipiosAtivos';
 import Composicoes from './pages/Composicoes';
 import Formulas from './pages/Formulas';
 import CadastroProduto from './pages/CadastroProduto';
 import ConsultaProdutos from './pages/ConsultaProdutos';
+import Precos from './pages/Precos';
+import EntradaEstoque from './pages/EntradaEstoque';
+import ConsultaEstoque from './pages/ConsultaEstoque';
+import AjustesEstoque from './pages/AjustesEstoque';
+import AlertasEstoque from './pages/AlertasEstoque';
+import MovimentacoesEstoque from './pages/MovimentacoesEstoque';
+import CaixaVenda from './pages/CaixaVenda';
+import HistoricoVendas from './pages/HistoricoVendas';
+import ResumoVendas from './pages/ResumoVendas';
 
 // ==========================================
 // 1. LAYOUT PRINCIPAL (O esqueleto da tela)
@@ -29,8 +39,7 @@ function MainLayout() {
       />
       {/* Menu Superior Horizontal */}
       <nav className="top-navbar">
-        <h2>💊 Dr.StoreSys</h2>
-        <Link to="/">Início</Link>
+        <Link to="/" className="marca-sistema" title="Tela inicial">💊 Dr.StoreSys</Link>
         <Link to="/produtos">Gestão de Produto</Link>
         <Link to="/precos">Gestão de Preço</Link>
         <Link to="/vendas">Gestão de Venda</Link>
@@ -70,24 +79,51 @@ function ProdutoLayout() {
 }
 
 // ==========================================
-// 3. TELAS (Páginas Falsas por enquanto)
+// 2.1 LAYOUT DO MÓDULO DE ESTOQUE (Com Sidebar)
 // ==========================================
-const Home = () => (
-  <div className="content-area">
-    <h1>Bem-vindo ao Sistema</h1>
-    <p>Use o menu superior para navegar.</p>
-  </div>
-);
+function EstoqueLayout() {
+  return (
+    <div className="main-body">
+      <aside className="sidebar">
+        <h3>Submenus</h3>
+        <Link to="/estoque/entrada">Entrada de Mercadoria</Link>
+        <Link to="/estoque/consulta">Consulta de Estoque</Link>
+        <Link to="/estoque/ajustes">Ajustes e Perdas</Link>
+        <hr />
+        <Link to="/estoque/alertas">Alertas</Link>
+        <Link to="/estoque/movimentacoes">Movimentações</Link>
+      </aside>
 
-const TelaVazia = ({ titulo }) => (
-  <div className="content-area">
-    <h1>{titulo}</h1>
-    <p>Módulo em construção...</p>
-  </div>
-);
+      <main className="content-area">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
 
 // ==========================================
-// 4. CONFIGURAÇÃO DAS ROTAS (O Roteador)
+// 2.2 LAYOUT DO MÓDULO DE VENDAS (Com Sidebar)
+// ==========================================
+function VendaLayout() {
+  return (
+    <div className="main-body">
+      <aside className="sidebar">
+        <h3>Submenus</h3>
+        <Link to="/vendas/caixa">Caixa (PDV)</Link>
+        <hr />
+        <Link to="/vendas/historico">Histórico de Vendas</Link>
+        <Link to="/vendas/resumo">Resumo do Dia</Link>
+      </aside>
+
+      <main className="content-area">
+        <Outlet />
+      </main>
+    </div>
+  );
+}
+
+// ==========================================
+// 3. CONFIGURAÇÃO DAS ROTAS (O Roteador)
 // ==========================================
 function App() {
   return (
@@ -96,8 +132,8 @@ function App() {
         {/* Tudo está dentro do MainLayout (Para manter a barra superior fixa) */}
         <Route path="/" element={<MainLayout />}>
           
-          {/* Rota Inicial */}
-          <Route index element={<Home />} />
+          {/* Tela inicial (acessada pelo nome do sistema na barra superior) */}
+          <Route index element={<Inicio />} />
           
           {/* Módulo de Produtos */}
           <Route path="produtos" element={<ProdutoLayout />}>
@@ -110,10 +146,26 @@ function App() {
             <Route path="consulta-produtos" element={<ConsultaProdutos />} />
           </Route>
 
-          {/* Outros Módulos (Ainda sem submenu) */}
-          <Route path="precos" element={<TelaVazia titulo="Gestão de Preços" />} />
-          <Route path="vendas" element={<TelaVazia titulo="Gestão de Vendas" />} />
-          <Route path="estoque" element={<TelaVazia titulo="Gestão de Estoque" />} />
+          {/* Módulos de Preços */}
+          <Route path="precos" element={<Precos />} />
+
+          {/* Módulo de Estoque */}
+          <Route path="estoque" element={<EstoqueLayout />}>
+            <Route index element={<h2>Selecione uma opção no menu lateral</h2>} />
+            <Route path="entrada" element={<EntradaEstoque />} />
+            <Route path="consulta" element={<ConsultaEstoque />} />
+            <Route path="ajustes" element={<AjustesEstoque />} />
+            <Route path="alertas" element={<AlertasEstoque />} />
+            <Route path="movimentacoes" element={<MovimentacoesEstoque />} />
+          </Route>
+
+          {/* Módulo de Vendas */}
+          <Route path="vendas" element={<VendaLayout />}>
+            <Route index element={<h2>Selecione uma opção no menu lateral</h2>} />
+            <Route path="caixa" element={<CaixaVenda />} />
+            <Route path="historico" element={<HistoricoVendas />} />
+            <Route path="resumo" element={<ResumoVendas />} />
+          </Route>
 
         </Route>
       </Routes>
