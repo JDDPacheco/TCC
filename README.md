@@ -25,11 +25,11 @@ A **tela inicial** (acessada pelo nome "💊 Dr.StoreSys" na barra superior) mos
 ```
 backend/    API REST em Spring Boot
 frontend/   Interface web em React
-dbconfig/   Consultas SQL de apoio para inspecionar o banco
 ```
+## Como acessar
+[Clique aqui para acessar o sistema](https://dr-store-sys.vercel.app)
 
-O anteprojeto, a monografia e os diagramas do sistema ficam na branch `monografia`.
-
+<!--
 ## Como executar
 
 ### Pré-requisitos
@@ -75,3 +75,4 @@ A interface fica disponível em `http://localhost:5173`.
 cd backend && ./mvnw test     # usa banco H2 em memória; não precisa do MySQL
 cd frontend && npm run lint
 ```
+-->
