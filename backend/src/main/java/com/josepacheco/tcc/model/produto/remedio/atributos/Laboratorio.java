@@ -12,7 +12,7 @@ public class Laboratorio {
     @Column(nullable = false, unique = true)
     private String marca; // nome usado comercialmente
 
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = false) // alterado unique para false pois em testes de mundo real percebeu-se que uma mesma empresa pode deter mais de uma única marca
     private String nomeFantasia; // nome completo da empresa
 
     public Laboratorio() {
