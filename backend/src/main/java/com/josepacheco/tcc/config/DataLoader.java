@@ -93,6 +93,8 @@ public class DataLoader implements CommandLineRunner {
             medidaFarmaceuticaRepo.save(new MedidaFarmaceutica("L", "Litro"));
             medidaFarmaceuticaRepo.save(new MedidaFarmaceutica("GR", "Grama"));
             medidaFarmaceuticaRepo.save(new MedidaFarmaceutica("PC", "Pacote"));
+            medidaFarmaceuticaRepo.save(new MedidaFarmaceutica("PT", "Pastilha"));
+            medidaFarmaceuticaRepo.save(new MedidaFarmaceutica("EV", "Envelope"));
         }
 
         // --- Apresentações ---
@@ -106,16 +108,20 @@ public class DataLoader implements CommandLineRunner {
             apresentacaoRepo.save(new Apresentacao("GE", "Gel"));
             apresentacaoRepo.save(new Apresentacao("SP", "Spray"));
             apresentacaoRepo.save(new Apresentacao("SN", "Spray nasal"));
-            apresentacaoRepo.save(new Apresentacao("PO", "Pomada"));
+            apresentacaoRepo.save(new Apresentacao("PM", "Pomada"));
             apresentacaoRepo.save(new Apresentacao("CM", "Creme"));
             apresentacaoRepo.save(new Apresentacao("SO", "Solução"));
             apresentacaoRepo.save(new Apresentacao("XA", "Xarope"));
             apresentacaoRepo.save(new Apresentacao("AM", "Ampola"));
-            apresentacaoRepo.save(new Apresentacao("SU", "Supositório"));
+            apresentacaoRepo.save(new Apresentacao("ST", "Supositório"));
             apresentacaoRepo.save(new Apresentacao("IN", "Injetável"));
             apresentacaoRepo.save(new Apresentacao("FR", "Frasco"));
             apresentacaoRepo.save(new Apresentacao("SC", "Sachê"));
             apresentacaoRepo.save(new Apresentacao("PC", "Pacote"));
+            apresentacaoRepo.save(new Apresentacao("PO", "Pó"));
+            apresentacaoRepo.save(new Apresentacao("PE", "Pó Efervecente"));
+            apresentacaoRepo.save(new Apresentacao("PT", "Pastilha"));
+            apresentacaoRepo.save(new Apresentacao("SU", "Suspensão"));
         }
 
         // --- Medidas Padrão ---
